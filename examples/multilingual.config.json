@@ -1,0 +1,8 @@
+{
+  "site": "https://example.com",
+  "dist": "multilingual",
+  "rules": {
+    "hreflang-x-default": "error",
+    "json-ld": "error"
+  }
+}

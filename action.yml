@@ -1,0 +1,36 @@
+name: sitemap-parity
+description: Fail the job when the built pages, the sitemap, robots.txt and hreflang of a static site disagree.
+inputs:
+  dist:
+    description: Build folder to check. Defaults to the config's "dist", then to "dist".
+    required: false
+  site:
+    description: Public URL the build is served from, for example https://example.com. Optional when the config sets it.
+    required: false
+  config:
+    description: Path of a JSON config file. Defaults to sitemap-parity.config.json when present.
+    required: false
+  format:
+    description: text, json or github (annotations plus the text report).
+    default: github
+runs:
+  using: composite
+  steps:
+    - name: Build sitemap-parity
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --ignore-scripts --no-audit --no-fund && npm run build
+    - name: Check the build
+      shell: bash
+      env:
+        CLI: ${{ github.action_path }}/lib/cli.js
+        DIST: ${{ inputs.dist }}
+        SITE: ${{ inputs.site }}
+        CONFIG: ${{ inputs.config }}
+        FORMAT: ${{ inputs.format }}
+      run: |
+        args=(--format "$FORMAT")
+        if [ -n "$DIST" ]; then args+=("$DIST"); fi
+        if [ -n "$SITE" ]; then args+=(--site "$SITE"); fi
+        if [ -n "$CONFIG" ]; then args+=(--config "$CONFIG"); fi
+        node "$CLI" "${args[@]}"

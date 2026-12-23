@@ -1,0 +1,50 @@
+{
+  "name": "sitemap-parity",
+  "version": "0.1.0",
+  "description": "Fails the build when the built pages, the sitemap, robots.txt and hreflang of a static site disagree.",
+  "keywords": [
+    "seo",
+    "sitemap",
+    "hreflang",
+    "canonical",
+    "robots-txt",
+    "static-site",
+    "ci"
+  ],
+  "license": "MIT",
+  "author": "Simon Azoulay (https://azcode.tech)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monsiaz/sitemap-parity.git"
+  },
+  "type": "module",
+  "bin": {
+    "sitemap-parity": "lib/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "files": [
+    "lib",
+    "action.yml"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"tests/*.test.ts\""
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

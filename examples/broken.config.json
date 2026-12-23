@@ -1,0 +1,12 @@
+{
+  "site": "https://example.com",
+  "dist": "broken",
+  "articles": ["blog/*/index.html"],
+  "rules": {
+    "robots-meta-missing": "error",
+    "hreflang-x-default": "error",
+    "json-ld": "error",
+    "author-meta": "error",
+    "publisher-meta": "error"
+  }
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/</loc></url>
+  <url><loc>https://example.com/</loc></url>
+  <url><loc>https://example.com/uk/</loc></url>
+  <url><loc>https://example.com/es/</loc></url>
+  <url><loc>https://example.com/fr/</loc></url>
+  <url><loc>https://example.com/nl/</loc></url>
+  <url><loc>https://example.com/team/</loc></url>
+  <url><loc>https://example.com/drafts/launch/</loc></url>
+  <url><loc>https://example.com/blog/</loc></url>
+  <url><loc>https://example.com/blog/hello-world/</loc></url>
+  <url><loc>https://example.com/blog/hello-world-print/</loc></url>
+  <url><loc>https://example.com/blog/broken-schema/</loc></url>
+  <url><loc>https://example.com/blog/anonymous/</loc></url>
+  <url><loc>https://example.com/blog/private/notes/</loc></url>
+  <url><loc>https://example.com/old-blog/</loc></url>
+  <url><loc>https://example.com/no-title/</loc></url>
+  <url><loc>https://example.com/long-title/</loc></url>
+  <url><loc>https://example.com/two-descriptions/</loc></url>
+  <url><loc>https://example.com/short-description/</loc></url>
+  <url><loc>https://example.com/two-robots/</loc></url>
+  <url><loc>https://example.com/no-robots/</loc></url>
+  <url><loc>https://example.com/two-canonicals/</loc></url>
+  <url><loc>https://example.com/relative-canonical/</loc></url>
+</urlset>
